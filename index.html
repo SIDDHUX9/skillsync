@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Hyperlocal Skill Exchange Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-hero">
+            <div id="three-container"></div>
+            <div class="landing-content">
+                <div class="logo-container">
+                    <h1 class="logo-text">SkillBridge</h1>
+                    <p class="tagline">Connect. Learn. Grow Together.</p>
+                </div>
+                <p class="hero-description">Join thousands of learners and experts in your locality. Exchange skills, collaborate on projects, and build meaningful connections.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showPage('register')">Get Started</button>
+                    <button class="btn btn-outline btn-large" onclick="showPage('login')">Sign In</button>
+                </div>
+                <div class="landing-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Sessions Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Skills Available</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="register" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Create Your Account</h2>
+                <p class="auth-subtitle">Join the SkillBridge community</p>
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="reg-name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="reg-email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="reg-password" required placeholder="Create a strong password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" id="reg-location" required placeholder="City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Primary Skills (comma separated)</label>
+                        <input type="text" class="form-control" id="reg-skills" required placeholder="e.g. Web Development, Photography">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Create Account</button>
+                </form>
+                <p class="auth-link">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Sign in to continue your journey</p>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="login-email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="login-password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Sign In</button>
+                </form>
+                <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('register')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Layout -->
+    <div id="dashboard-layout" class="page">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-logo">SkillBridge</h2>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard-home" onclick="showDashboardPage('dashboard-home')">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="discover" onclick="showDashboardPage('discover')">
+                    <i class="fas fa-search"></i>
+                    <span>Discover Skills</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sessions" onclick="showDashboardPage('sessions')">
+                    <i class="fas fa-calendar"></i>
+                    <span>My Sessions</span>
+                </a>
+                <a href="#" class="nav-item" data-page="messages" onclick="showDashboardPage('messages')">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="#" class="nav-item" data-page="projects" onclick="showDashboardPage('projects')">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile" onclick="showDashboardPage('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tokens" onclick="showDashboardPage('tokens')">
+                    <i class="fas fa-coins"></i>
+                    <span>Tokens &amp; Rewards</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings" onclick="showDashboardPage('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-full-width" onclick="handleLogout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Home -->
+            <div id="dashboard-home" class="dashboard-page active">
+                <div class="page-header">
+                    <h1>Welcome back, <span id="user-name-display"></span>!</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Token Balance Card -->
+                    <div class="card token-card">
+                        <div class="card__body">
+                            <div class="token-display">
+                                <div id="coin-3d-container"></div>
+                                <div class="token-info">
+                                    <h3>SkillCoins</h3>
+                                    <div class="token-balance" id="token-balance">100</div>
+                                    <p class="token-subtitle">Available Balance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="card stats-card">
+                        <div class="card__body">
+                            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="total-sessions">24</div>
+                                <div class="stat-label">Total Sessions</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <div class="card__body">
+                            <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="skills-mastered">8</div>
+                                <div class="stat-label">Skills Mastered</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stats-card">
+                        <div class="card__body">
+                            <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="trust-score">94%</div>
+                                <div class="stat-label">Trust Score</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions-card">
+                        <div class="card__body">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" onclick="showDashboardPage('discover')">
+                                    <i class="fas fa-search"></i>
+                                    <span>Find Skills</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="showBookingModal()">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>Book Session</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="showDashboardPage('projects')">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <span>Start Project</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Sessions -->
+                    <div class="card upcoming-sessions-card">
+                        <div class="card__body">
+                            <h3>Upcoming Sessions</h3>
+                            <div id="upcoming-sessions-list" class="sessions-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations -->
+                    <div class="card recommendations-card">
+                        <div class="card__body">
+                            <h3><i class="fas fa-magic"></i> AI Recommendations</h3>
+                            <p class="card-subtitle">Based on your interests and activity</p>
+                            <div id="ai-recommendations" class="recommendations-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="card notifications-card">
+                        <div class="card__body">
+                            <h3>Recent Notifications</h3>
+                            <div id="notifications-list" class="notifications-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discover Skills Page -->
+            <div id="discover" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Discover Skills</h1>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="skill-search" placeholder="Search skills, people, or locations..." oninput="filterSkills()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="discover-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar">
+                        <div class="filter-section">
+                            <h4>Categories</h4>
+                            <div class="filter-options" id="category-filters"></div>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Distance</h4>
+                            <div class="filter-options" id="distance-filters"></div>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Rating</h4>
+                            <div class="filter-options" id="rating-filters"></div>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Availability</h4>
+                            <div class="filter-options" id="availability-filters"></div>
+                        </div>
+                        <button class="btn btn-secondary btn-full-width" onclick="clearFilters()">Clear Filters</button>
+                    </aside>
+
+                    <!-- Skills Grid -->
+                    <div class="skills-grid-container">
+                        <div class="results-header">
+                            <p id="results-count">Showing all skills</p>
+                        </div>
+                        <div id="skills-grid" class="skills-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Sessions Page -->
+            <div id="sessions" class="dashboard-page">
+                <div class="page-header">
+                    <h1>My Sessions</h1>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="upcoming" onclick="switchSessionTab('upcoming')">Upcoming</button>
+                    <button class="tab" data-tab="past" onclick="switchSessionTab('past')">Past</button>
+                    <button class="tab" data-tab="cancelled" onclick="switchSessionTab('cancelled')">Cancelled</button>
+                </div>
+
+                <div id="sessions-container" class="sessions-container"></div>
+            </div>
+
+            <!-- Messages Page -->
+            <div id="messages" class="dashboard-page">
+                <div class="messages-layout">
+                    <aside class="conversations-sidebar">
+                        <div class="conversations-header">
+                            <h3>Messages</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="startNewMessage()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="conversations-list" id="conversations-list"></div>
+                    </aside>
+                    <div class="chat-container">
+                        <div id="chat-header" class="chat-header"></div>
+                        <div id="chat-messages" class="chat-messages"></div>
+                        <div class="chat-input">
+                            <button class="icon-btn" onclick="toggleEmojiPicker()">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <input type="text" id="message-input" placeholder="Type a message..." onkeypress="handleMessageKeyPress(event)">
+                            <button class="icon-btn" onclick="attachFile()">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="btn btn-primary" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div id="projects" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Community Projects</h1>
+                    <button class="btn btn-primary" onclick="showCreateProjectModal()">
+                        <i class="fas fa-plus"></i> Create Project
+                    </button>
+                </div>
+
+                <div id="projects-grid" class="projects-grid"></div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile" class="dashboard-page">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-cover"></div>
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <div class="avatar-circle">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <button class="edit-avatar-btn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-details">
+                                <h2 id="profile-name"></h2>
+                                <p id="profile-location"></p>
+                                <div class="profile-stats">
+                                    <div class="profile-stat">
+                                        <strong id="profile-sessions">24</strong>
+                                        <span>Sessions</span>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <strong id="profile-rating">4.8</strong>
+                                        <span>Rating</span>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <strong id="profile-trust">94%</strong>
+                                        <span>Trust Score</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Skills</h3>
+                                <div id="profile-skills" class="skills-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Badges</h3>
+                                <div id="profile-badges" class="badges-grid"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Reviews</h3>
+                                <div id="profile-reviews" class="reviews-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tokens & Rewards Page -->
+            <div id="tokens" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Tokens &amp; Rewards</h1>
+                </div>
+
+                <div class="tokens-grid">
+                    <div class="card token-balance-card">
+                        <div class="card__body">
+                            <div class="token-large-display">
+                                <div id="coin-large-3d"></div>
+                                <h2 class="token-balance-large" id="token-balance-large">100</h2>
+                                <p>SkillCoins Available</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card earn-tokens-card">
+                        <div class="card__body">
+                            <h3>Ways to Earn</h3>
+                            <div class="earn-list">
+                                <div class="earn-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Complete Sessions</strong>
+                                        <p>Earn +50 tokens per session</p>
+                                    </div>
+                                </div>
+                                <div class="earn-item">
+                                    <i class="fas fa-star"></i>
+                                    <div>
+                                        <strong>5-Star Reviews</strong>
+                                        <p>Earn +25 tokens</p>
+                                    </div>
+                                </div>
+                                <div class="earn-item">
+                                    <i class="fas fa-user-plus"></i>
+                                    <div>
+                                        <strong>Refer Friends</strong>
+                                        <p>Earn +100 tokens</p>
+                                    </div>
+                                </div>
+                                <div class="earn-item">
+                                    <i class="fas fa-id-card"></i>
+                                    <div>
+                                        <strong>Complete Profile</strong>
+                                        <p>Earn +10 tokens</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card transaction-history-card">
+                        <div class="card__body">
+                            <h3>Transaction History</h3>
+                            <div id="transaction-history" class="transaction-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="card redemption-card">
+                        <div class="card__body">
+                            <h3>Redeem Tokens</h3>
+                            <div class="redemption-grid">
+                                <div class="redemption-item">
+                                    <i class="fas fa-certificate"></i>
+                                    <strong>Skill Certification</strong>
+                                    <p>200 tokens</p>
+                                    <button class="btn btn-sm btn-primary">Redeem</button>
+                                </div>
+                                <div class="redemption-item">
+                                    <i class="fas fa-star"></i>
+                                    <strong>Premium Session</strong>
+                                    <p>150 tokens</p>
+                                    <button class="btn btn-sm btn-primary">Redeem</button>
+                                </div>
+                                <div class="redemption-item">
+                                    <i class="fas fa-heart"></i>
+                                    <strong>Donate to Community</strong>
+                                    <p>Any amount</p>
+                                    <button class="btn btn-sm btn-primary">Donate</button>
+                                </div>
+                                <div class="redemption-item">
+                                    <i class="fas fa-gift"></i>
+                                    <strong>Gift Tokens</strong>
+                                    <p>Custom amount</p>
+                                    <button class="btn btn-sm btn-primary">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card leaderboard-card">
+                        <div class="card__body">
+                            <h3><i class="fas fa-trophy"></i> Leaderboard</h3>
+                            <div id="leaderboard" class="leaderboard-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Accessibility</h3>
+                            <div class="settings-list">
+                                <div class="setting-item">
+                                    <div>
+                                        <strong>High Contrast Mode</strong>
+                                        <p>Increase contrast for better visibility</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="high-contrast" onchange="toggleHighContrast()">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div>
+                                        <strong>Reduced Motion</strong>
+                                        <p>Minimize animations and transitions</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="reduced-motion" onchange="toggleReducedMotion()">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div>
+                                        <strong>Font Size</strong>
+                                        <p>Adjust text size</p>
+                                    </div>
+                                    <select class="form-control" id="font-size" onchange="changeFontSize()">
+                                        <option value="small">Small</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="large">Large</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Notifications</h3>
+                            <div class="settings-list">
+                                <div class="setting-item">
+                                    <div>
+                                        <strong>Email Notifications</strong>
+                                        <p>Receive updates via email</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div>
+                                        <strong>Session Reminders</strong>
+                                        <p>Get notified before sessions</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Privacy</h3>
+                            <div class="settings-list">
+                                <div class="setting-item">
+                                    <div>
+                                        <strong>Profile Visibility</strong>
+                                        <p>Control who can see your profile</p>
+                                    </div>
+                                    <select class="form-control">
+                                        <option value="public" selected>Public</option>
+                                        <option value="community">Community Only</option>
+                                        <option value="private">Private</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div id="video-call-modal" class="modal">
+        <div class="modal-content video-call-container">
+            <div class="video-call-header">
+                <h3>Session with <span id="call-partner-name"></span></h3>
+                <button class="close-btn" onclick="closeModal('video-call-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="video-call-main">
+                <div class="main-video">
+                    <div class="video-placeholder">
+                        <i class="fas fa-video"></i>
+                        <p>Video stream would appear here</p>
+                    </div>
+                    <div class="video-timer" id="call-timer">00:00</div>
+                </div>
+                <div class="participant-thumbnails">
+                    <div class="thumbnail">
+                        <div class="thumbnail-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="video-call-controls">
+                <button class="control-btn" onclick="toggleMic()">
+                    <i class="fas fa-microphone" id="mic-icon"></i>
+                </button>
+                <button class="control-btn" onclick="toggleCamera()">
+                    <i class="fas fa-video" id="camera-icon"></i>
+                </button>
+                <button class="control-btn" onclick="toggleScreenShare()">
+                    <i class="fas fa-desktop"></i>
+                </button>
+                <button class="control-btn" onclick="toggleWhiteboard()">
+                    <i class="fas fa-chalkboard"></i>
+                </button>
+                <button class="control-btn end-call-btn" onclick="endCall()">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content booking-modal-content">
+            <div class="modal-header">
+                <h3>Book a Session</h3>
+                <button class="close-btn" onclick="closeModal('booking-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="booking-steps">
+                <div class="step active" data-step="1">1. Select Skill</div>
+                <div class="step" data-step="2">2. Choose Time</div>
+                <div class="step" data-step="3">3. Details</div>
+                <div class="step" data-step="4">4. Confirm</div>
+            </div>
+            <div id="booking-step-content" class="booking-step-content"></div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="user-profile-modal" class="modal">
+        <div class="modal-content user-profile-modal-content">
+            <button class="close-btn" onclick="closeModal('user-profile-modal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-profile-content" class="modal-profile-content"></div>
+        </div>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div id="create-project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Project</h3>
+                <button class="close-btn" onclick="closeModal('create-project-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="create-project-form" onsubmit="handleCreateProject(event)">
+                <div class="form-group">
+                    <label class="form-label">Project Title</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-control" required>
+                        <option value="technology">Technology</option>
+                        <option value="arts">Arts</option>
+                        <option value="business">Business</option>
+                        <option value="community">Community</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Required Skills</label>
+                    <input type="text" class="form-control" placeholder="e.g. Web Development, Design" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Max Team Size</label>
+                    <input type="number" class="form-control" min="2" max="50" value="10" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Create Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="three-animations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
